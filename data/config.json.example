@@ -1,0 +1,74 @@
+{
+  "wifi": {
+    "ssid": "YOUR_WIFI_SSID",
+    "password": "YOUR_WIFI_PASSWORD",
+    "connectTimeoutMs": 10000,
+    "retryIntervalMs": 30000
+  },
+  "signalk": {
+    "host": "YOUR_SIGNALK_IP",
+    "port": 3000
+  },
+  "display": {
+    "updateIntervalMs": 1000,
+    "staleThresholdMs": 60000
+  },
+  "ota": {
+    "hostname": "waveshare-rlcd"
+  },
+  "zones": [
+    {
+      "position": "top-left",
+      "title": "WIND",
+      "template": "dual-value",
+      "paths": [
+        {
+          "signalkPath": "environment.wind.speedApparent",
+          "unit": "KTS",
+          "conversion": "ms_to_knots"
+        },
+        {
+          "signalkPath": "environment.wind.angleApparent",
+          "unit": "DEG",
+          "conversion": "rad_to_deg"
+        }
+      ]
+    },
+    {
+      "position": "top-right",
+      "title": "HEADING",
+      "template": "single-value",
+      "paths": [
+        {
+          "signalkPath": "navigation.headingMagnetic",
+          "unit": "DEG",
+          "conversion": "rad_to_deg"
+        }
+      ]
+    },
+    {
+      "position": "bottom-left",
+      "title": "DEPTH",
+      "template": "single-value",
+      "paths": [
+        {
+          "signalkPath": "environment.depth.belowTransducer",
+          "unit": "M",
+          "conversion": "none"
+        }
+      ]
+    },
+    {
+      "position": "bottom-right",
+      "title": "SOG",
+      "template": "single-value",
+      "paths": [
+        {
+          "signalkPath": "navigation.speedOverGround",
+          "unit": "KTS",
+          "conversion": "ms_to_knots"
+        }
+      ]
+    }
+  ]
+}
